@@ -1,7 +1,7 @@
 {
   "name": "women-researchers",
   "title": "Women's Share of Researchers by Country, 1996-2025",
-  "description": "The share of researchers who are women in each country, every year with data from 1996 to 2025, with world and regional figures. Women are 31% of the world's researchers (2023), up from 30% in 2013. In Central Asia, Northern Africa and Latin America they are close to half, in East Asia under a quarter; Japan (19%) and Korea (24%) are among the lowest of large research countries. From the UNESCO Institute for Statistics, updated as new figures appear.",
+  "description": "Women are 31% of the world's researchers (2023), up from 30% in 2013: close to half in Central Asia, Northern Africa and Latin America, under a quarter in East Asia, with Japan (19%) and Korea (24%) among the lowest of large research countries. The share of researchers who are women in each country, every year with data from 1996 to 2025, with world and regional figures, from the UNESCO Institute for Statistics. Updated as new figures appear.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -240,8 +240,8 @@
                 "Region"
               ],
               "range": [
-                "#7c3aed",
-                "#c4b5fd"
+                "#111827",
+                "#8b929d"
               ]
             },
             "legend": null
