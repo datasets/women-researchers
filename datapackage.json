@@ -18,8 +18,8 @@
   "licenses": [
     {
       "name": "CC-BY-SA-4.0",
-      "title": "UNESCO Institute for Statistics data, Creative Commons Attribution-ShareAlike (as recorded from the UIS Data Browser terms). Credit: UNESCO Institute for Statistics (UIS).",
-      "path": "https://databrowser.uis.unesco.org/"
+      "title": "Creative Commons Attribution-ShareAlike 4.0: \"The work of the UIS is licensed under the Creative Commons Attribution-ShareAlike 4.0 International license\" (UIS Data Browser terms). Credit: UNESCO Institute for Statistics (UIS).",
+      "path": "https://databrowser.uis.unesco.org/terms-and-conditions"
     }
   ],
   "sources": [
