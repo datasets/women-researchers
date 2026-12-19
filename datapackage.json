@@ -1,0 +1,266 @@
+{
+  "name": "women-researchers",
+  "title": "Women's Share of Researchers by Country, 1996-2025",
+  "description": "The share of researchers who are women in each country, every year with data from 1996 to 2025, with world and regional figures. Women are 31% of the world's researchers (2023), up from 30% in 2013. In Central Asia, Northern Africa and Latin America they are close to half, in East Asia under a quarter; Japan (19%) and Korea (24%) are among the lowest of large research countries. From the UNESCO Institute for Statistics, updated as new figures appear.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "women in science",
+    "women researchers",
+    "gender equality",
+    "research and development",
+    "STEM",
+    "UNESCO",
+    "UIS",
+    "SDG 9",
+    "science workforce"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "title": "UNESCO Institute for Statistics data, Creative Commons Attribution-ShareAlike (as recorded from the UIS Data Browser terms). Credit: UNESCO Institute for Statistics (UIS).",
+      "path": "https://databrowser.uis.unesco.org/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UNESCO Institute for Statistics, Female researchers as a percentage of total researchers (headcount), indicator FRESP.THC, UIS public data API",
+      "path": "https://api.uis.unesco.org/api/public/data/indicators?indicator=FRESP.THC"
+    },
+    {
+      "title": "UIS Data Browser",
+      "path": "https://databrowser.uis.unesco.org/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 400,
+    "gate": {
+      "resources": {
+        "countries": {
+          "key": [
+            "iso3",
+            "year"
+          ],
+          "minRows": 1500
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "regions",
+      "path": "data/regions.csv",
+      "title": "Women's share of researchers, world and SDG regions (2013 and 2023)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World or UN SDG region or group."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "women_researchers_pct",
+            "type": "number",
+            "description": "Women as a percentage of all researchers (headcount)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "latest",
+      "path": "data/latest.csv",
+      "title": "Each country's latest figure",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Latest year with a figure."
+          },
+          {
+            "name": "women_researchers_pct",
+            "type": "number",
+            "description": "Women as a percentage of all researchers (headcount)."
+          },
+          {
+            "name": "estimate",
+            "type": "string",
+            "description": "Blank for reported figures; 'national estimate' or 'UIS estimate' where UIS marks the figure as estimated."
+          }
+        ]
+      }
+    },
+    {
+      "name": "countries",
+      "path": "data/countries.csv",
+      "title": "Women's share of researchers, one row per country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "women_researchers_pct",
+            "type": "number",
+            "description": "Women as a percentage of all researchers (headcount)."
+          },
+          {
+            "name": "estimate",
+            "type": "string",
+            "description": "Blank for reported figures; 'national estimate' or 'UIS estimate' where UIS marks the figure as estimated."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "regions-2023",
+      "title": "Women are 31% of the world's researchers: close to half in Central Asia and Latin America, under a quarter in East Asia",
+      "description": "Women as a percentage of researchers (headcount), world and UN SDG regions, 2023.",
+      "resources": [
+        "regions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? year(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr == 2023"
+          },
+          {
+            "filter": {
+              "field": "region",
+              "oneOf": [
+                "World",
+                "Central Asia",
+                "Northern Africa",
+                "Latin America and the Caribbean",
+                "South-Eastern Asia",
+                "Western Asia",
+                "Europe and Northern America",
+                "Sub-Saharan Africa",
+                "Southern Asia",
+                "Eastern Asia"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.women_researchers_pct)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.region == 'World' ? 'World' : 'Region'",
+            "as": "kind"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "y": {
+            "field": "region",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "pct",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                50
+              ]
+            },
+            "axis": {
+              "title": "Women as % of researchers, 2023"
+            }
+          },
+          "color": {
+            "field": "kind",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "World",
+                "Region"
+              ],
+              "range": [
+                "#7c3aed",
+                "#c4b5fd"
+              ]
+            },
+            "legend": null
+          },
+          "tooltip": [
+            {
+              "field": "region",
+              "type": "nominal",
+              "title": "Region"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Women (%)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
