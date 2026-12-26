@@ -5,7 +5,7 @@ Women make up 31% of the world's researchers, a share that has barely moved in a
 - **Parity is common in some regions.** Of the 103 countries with a figure since 2020, 45 have 45% or more women researchers, many of them in Central Asia, the Caucasus, the Balkans and Latin America; Myanmar (77%) and Kyrgyzstan (63%) are highest.
 - **The big research economies trail.** Germany (29.6%), France (30.8%) and Japan (19.0%) are below the world figure of 31.4%; the UK (39%, 2017) and Russia (38%) are above it.
 - **Among countries with a figure since 2020, the lowest shares are in parts of Africa**: Togo and Comoros (12%), Mali (16%) and Burkina Faso (18%).
-- **Some of the largest research countries are missing**: UIS has no figures for the US, China, India or Brazil.
+- **Some of the largest research countries are missing**: UIS has no headcount figures for the US, China, India or Brazil. For India it has a share based on full-time equivalents, 29% in 2023, which isn't comparable with the figures here.
 
 ## Data
 
